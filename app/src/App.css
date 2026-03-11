@@ -1,0 +1,126 @@
+/* Chess Board Styles */
+.chess-piece {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transition: transform 0.15s ease;
+}
+
+.chess-piece:hover {
+  transform: scale(1.05);
+}
+
+/* Board square hover effect */
+.grid > div:hover {
+  filter: brightness(1.1);
+}
+
+/* Selected square highlight */
+.ring-blue-500 {
+  --tw-ring-color: rgb(59 130 246);
+}
+
+/* Valid move indicator */
+.after\:content-\[\"\"\]::after {
+  content: "";
+}
+
+/* Smooth transitions for board */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom scrollbar for move history */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+/* Animation for check warning */
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+}
+
+.check-warning {
+  animation: pulse-red 1s ease-in-out infinite;
+}
+
+/* Game status badges */
+.badge-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .chess-piece svg {
+    width: 80% !important;
+    height: 80% !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .bg-\[\#f0d9b5\] {
+    background-color: #d4a574 !important;
+  }
+  
+  .bg-\[\#b58863\] {
+    background-color: #8b5a2b !important;
+  }
+}
+
+/* Toast notifications */
+[data-sonner-toast] {
+  font-family: inherit;
+}
+
+/* Dialog overlay */
+[data-state="open"] > [data-radix-dialog-overlay] {
+  animation: overlayShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes overlayShow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Dialog content animation */
+[data-state="open"] > [data-radix-dialog-content] {
+  animation: contentShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes contentShow {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
